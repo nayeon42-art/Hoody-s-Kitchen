@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8f1a4e">
+<meta name="description" content="Hoody’s Kitchen: أكل بيتي محضّر على الطلب. حلويات، معجنات، طبخات بلدية وبحرية، توصيل لباب البيت.">
+<title>Hoody’s Kitchen | أكل بيتي بحب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="icon" href="logo-mark.png">
+<link rel="stylesheet" href="styles.css?v=7">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script defer src="app.js?v=7"></script>
+<script defer src="touch-fx.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#menu">تخطي إلى القائمة</a>
+
+<header class="site-head dark">
+  <div class="head-in">
+    <a class="brand" href="#top" aria-label="Hoody’s Kitchen">
+      <img class="brand-mark" src="logo-mark.png" alt="" width="64" height="54">
+      <span>Hoody’s Kitchen</span>
+    </a>
+    <nav class="head-nav" aria-label="الصفحة">
+      <a href="#menu">القائمة</a>
+      <a href="#story">حكايتنا</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn" id="fav-toggle" aria-label="عرض المفضلة فقط" aria-pressed="false">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <span class="dot" id="fav-count" hidden>0</span>
+      </button>
+      <button class="cart-btn" id="open-cart" data-open-cart aria-label="فتح السلة">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-num" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero dark">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <h1>
+          <span class="h-line"><span style="--d:.05s">طعم البيت،</span></span>
+          <span class="h-line"><span style="--d:.2s">وين ما كنتي.</span></span>
+        </h1>
+        <p>أطباق منزلية محضّرة بعناية، من مطبخنا إلى مائدتك. اختاري اللي تشتهينه وخلي الباقي علينا.</p>
+        <div class="hero-btns">
+          <a class="btn btn-white" href="#menu">اكتشفي القائمة</a>
+          <a class="btn btn-line" href="#story">حكايتنا</a>
+        </div>
+      </div>
+
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="tilt" id="tilt">
+          <div class="plate"><img src="logo-mark.png" alt="" width="300" height="250"></div>
+          <div class="ring">
+            <span class="orb" style="--a:0deg"><span class="orb-in"><img data-cat-img="desserts" alt="" onerror="this.remove()"></span></span>
+            <span class="orb" style="--a:90deg"><span class="orb-in"><img data-cat-img="pastries" alt="" onerror="this.remove()"></span></span>
+            <span class="orb" style="--a:180deg"><span class="orb-in"><img data-cat-img="traditional" alt="" onerror="this.remove()"></span></span>
+            <span class="orb" style="--a:270deg"><span class="orb-in"><img data-cat-img="seafood" alt="" onerror="this.remove()"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="shelf" aria-label="أقسام القائمة" id="shelf"></nav>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <h2 id="menu-title">أطباقنا المميزة</h2>
+        <span class="count-pill" id="menu-count">…</span>
+        <p class="muted" id="menu-desc">أطباق منزلية محضّرة بعناية، من مطبخنا إلى مائدتك.</p>
+      </div>
+      <div class="toolbar">
+        <button class="chip on" data-category="all">الكل</button>
+        <label class="search">
+          <span class="sr">ابحثي عن طبق</span>
+          <input id="search" type="search" placeholder="دوري على طبقك المفضل" autocomplete="off">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        </label>
+      </div>
+      <div id="products" class="product-grid" aria-live="polite">
+        <div class="product-card skeleton"></div><div class="product-card skeleton"></div><div class="product-card skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-wrap" id="story">
+    <div class="wrap">
+      <div class="story" id="lid">
+        <h2>الأكل البيتي له حكاية ثانية.</h2>
+        <p>نهتم بالتفاصيل الصغيرة: المكونات، التحضير، والتغليف. كل طبق نجهزه كأنه لضيوف بيتنا.</p>
+        <ul class="story-list">
+          <li><i><svg class="ic" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></svg></i><div><b>مكونات مختارة</b><span>نهتم بالمكونات قبل ما نبدأ.</span></div></li>
+          <li><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></i><div><b>تحضير على الطلب</b><span>نبدأ الطبخ بعد ما تطلبين.</span></div></li>
+          <li><i><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3 10h18M12 10v10"/></svg></i><div><b>تغليف أنيق</b><span>جاهز للإهداء.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap foot-in">
+    <img class="foot-logo" src="logo.png" alt="Hoody’s Kitchen" width="110" height="130">
+    <div class="foot-text">
+      <p>للطلب والاستفسار، استخدمي سلة المشتريات أو تواصلي معنا مباشرة.</p>
+      <small>© Hoody’s Kitchen</small>
+    </div>
+    <small class="credits">صور الأطباق من Unsplash: Markus Winkler، Jess Bailey، Dr Muhammad Amer، joe boshra</small>
+  </div>
+</footer>
+
+<button class="cart-fab" id="cart-fab" data-open-cart hidden>
+  <span class="cart-num" id="fab-count">0</span>
+  <span>عرض السلة</span>
+  <strong id="fab-total">0.00 ر.س</strong>
+</button>
+
+<div class="overlay" id="cart-overlay"></div>
+<aside class="cart-drawer" id="cart-drawer" aria-label="سلة المشتريات" inert>
+  <div class="drawer-head"><h2>سلة المشتريات</h2><button class="icon-button" id="close-cart" aria-label="إغلاق السلة">×</button></div>
+  <div id="cart-items" class="cart-items"></div>
+  <div class="cart-bottom" id="cart-bottom">
+    <div class="total-line"><span>الإجمالي</span><strong id="cart-total">0.00 ر.س</strong></div>
+    <button class="btn-3d go-checkout" type="button" id="go-checkout" disabled>متابعة لإتمام الطلب</button>
+    <form id="checkout-form" class="checkout-form" hidden>
+      <button class="back-step" type="button" id="back-step">‹ رجوع للسلة</button>
+      <div class="two">
+        <label class="field"><span>الاسم الكامل</span><input name="customer_name" required minlength="2" autocomplete="name"></label>
+        <label class="field"><span>رقم الجوال</span><input name="customer_phone" required minlength="6" autocomplete="tel" inputmode="tel" dir="ltr" class="ltr-input"></label>
+      </div>
+      <label class="field"><span>البريد الإلكتروني <em>يوصلك عليه تحديث الطلب</em></span><input name="customer_email" type="email" required autocomplete="email" dir="ltr" class="ltr-input"></label>
+      <label class="field"><span>عنوان التوصيل</span><textarea name="delivery_address" id="addr" required minlength="4" rows="2" placeholder="المدينة، الحي، الشارع، رقم المبنى"></textarea></label>
+      <button class="loc-btn" type="button" id="loc-btn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span>أضيفي موقعي على الخريطة</span></button>
+      <label class="field"><span>ملاحظات <em>اختياري</em></span><textarea name="notes" rows="1"></textarea></label>
+      <button class="btn-3d" type="submit" id="submit-order">إرسال الطلب</button>
+      <small id="checkout-message" class="form-message" role="status"></small>
+    </form>
+  </div>
+  <div class="order-done" id="order-done" hidden>
+    <div class="done-mark"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7"/></svg></div>
+    <h3>تم استلام طلبك</h3>
+    <p>رقم الطلب: <b id="done-id" dir="ltr"></b></p>
+    <p class="muted">نراجع الطلب ونرسل لك موعد التوصيل على إيميلك.</p>
+    <button class="btn-3d" id="done-close" type="button">العودة للقائمة</button>
+  </div>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
