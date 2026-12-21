@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8f1a4e">
+<title>الموقع تحت الصيانة | Hoody’s Kitchen</title>
+<!-- صفحة احتياطية مستقلة: ما تعتمد على أي ملف ثاني (CSS أو صور أو JS). الخط من Google Fonts اختياري، ولو ما اشتغل يظهر خط النظام. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Fredoka:wght@500;600&family=Lalezar&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;display:grid;place-items:center;padding:24px;background:#fff7fa;color:#2b1520;font:400 17px/1.9 "Cairo",Tahoma,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background:repeating-radial-gradient(circle at 50% 38%,transparent 0 70px,#f6a5c033 71px 72px);pointer-events:none}
+  main{position:relative;max-width:520px}
+  svg{width:min(78vw,320px);height:auto;display:block;margin:0 auto 8px;overflow:visible}
+  h1{font:400 clamp(40px,9vw,64px)/1.2 "Lalezar","Cairo",Tahoma,sans-serif;color:#8f1a4e;margin:0 0 6px}
+  p{margin:0 auto 22px;max-width:36ch;color:#6b5560}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:0;border-radius:99px;background:#8f1a4e;color:#fff;font:700 16px/1 inherit;font-family:inherit;box-shadow:0 5px 0 #5c1033;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #5c1033}
+  .btn:focus-visible{outline:3px solid #8f1a4e;outline-offset:3px}
+  small{display:block;margin-top:26px;color:#8f1a4e;font:400 22px/1 "Lalezar","Cairo",sans-serif;direction:ltr}
+
+  /* الحركة */
+  .bob{animation:bob 3.2s ease-in-out infinite;transform-origin:160px 300px}
+  @keyframes bob{50%{transform:translateY(-7px)}}
+  .steam path{fill:none;stroke:#f6a5c0;stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 2.6s ease-in infinite}
+  .steam path:nth-child(2){animation-delay:.8s}
+  .steam path:nth-child(3){animation-delay:1.6s}
+  @keyframes steam{0%{opacity:0;transform:translateY(10px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-22px)}}
+  .gear{transform-origin:264px 96px;animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .wrench{transform-origin:238px 240px;animation:tap 1.6s ease-in-out infinite}
+  @keyframes tap{50%{transform:rotate(-14deg)}}
+  .eyes{transform-origin:160px 168px;animation:blink 4.2s infinite}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.steam path{opacity:.7}}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 320 330" role="img" aria-label="رسمة طباخة لطيفة بهودي وردي تمسك مغرفة">
+    <!-- خلفية -->
+    <circle cx="160" cy="176" r="136" fill="#ffe1ea"/>
+
+    <!-- ترس -->
+    <g class="gear" fill="#f6a5c0">
+      <circle cx="264" cy="96" r="15"/>
+      <rect x="260" y="73" width="8" height="12" rx="3"/><rect x="260" y="107" width="8" height="12" rx="3"/>
+      <rect x="241" y="92" width="12" height="8" rx="3"/><rect x="275" y="92" width="12" height="8" rx="3"/>
+      <circle cx="264" cy="96" r="6" fill="#ffe1ea"/>
+    </g>
+    <!-- نجمات صغيرة -->
+    <path d="M62 120l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#f6a5c0"/>
+    <path d="M268 210l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#f6a5c0"/>
+
+    <g class="bob">
+      <!-- الجسم: هودي -->
+      <path d="M62 318Q62 214 160 214Q258 214 258 318Z" fill="#f58bb0"/>
+      <path d="M128 218Q160 240 192 218" fill="none" stroke="#e0709a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M146 232v28M174 232v28" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <!-- الكبوشن -->
+      <circle cx="160" cy="166" r="66" fill="#e0709a"/>
+      <!-- الوجه -->
+      <circle cx="160" cy="168" r="50" fill="#ffd9c7"/>
+      <!-- قبعة الطباخ -->
+      <circle cx="132" cy="96" r="22" fill="#fff"/>
+      <circle cx="160" cy="84" r="27" fill="#fff"/>
+      <circle cx="188" cy="96" r="22" fill="#fff"/>
+      <rect x="124" y="104" width="72" height="30" rx="8" fill="#fff"/>
+      <path d="M124 128h72" stroke="#f6a5c0" stroke-width="4" stroke-linecap="round"/>
+      <!-- العيون والخدود والابتسامة -->
+      <g class="eyes" fill="#2b1520">
+        <ellipse cx="141" cy="168" rx="5" ry="7"/>
+        <ellipse cx="179" cy="168" rx="5" ry="7"/>
+      </g>
+      <circle cx="128" cy="184" r="8" fill="#ff9fbd" opacity=".7"/>
+      <circle cx="192" cy="184" r="8" fill="#ff9fbd" opacity=".7"/>
+      <path d="M149 186q11 11 22 0" fill="none" stroke="#2b1520" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- اليد مع المفتاح -->
+      <g class="wrench">
+        <rect x="233" y="196" width="10" height="52" rx="5" fill="#8f1a4e" transform="rotate(18 238 222)"/>
+        <path d="M222 186a15 15 0 1 1 31 8l-9-2-7-6z" fill="#8f1a4e" transform="rotate(18 238 222)"/>
+        <circle cx="236" cy="246" r="13" fill="#ffd9c7"/>
+      </g>
+      <path d="M200 250q22 6 36 0" fill="none" stroke="#e0709a" stroke-width="14" stroke-linecap="round"/>
+    </g>
+
+    <!-- القدر + البخار -->
+    <g class="steam"><path d="M122 250q-8-12 0-22t0-22"/><path d="M148 246q-8-12 0-22t0-22"/><path d="M96 252q-8-12 0-22t0-22"/></g>
+    <path d="M86 270h96a0 0 0 0 1 0 0v14a24 24 0 0 1-24 24h-48a24 24 0 0 1-24-24z" fill="#8f1a4e"/>
+    <rect x="80" y="264" width="108" height="12" rx="6" fill="#a8265f"/>
+    <rect x="66" y="274" width="16" height="8" rx="4" fill="#8f1a4e"/><rect x="186" y="274" width="16" height="8" rx="4" fill="#8f1a4e"/>
+  </svg>
+
+  <h1>عد قريبًا</h1>
+  <p>الموقع تحت الصيانة الحين. نجهّز لك شي أحلى ونرجع بأقرب وقت.</p>
+  <button class="btn" type="button" onclick="location.reload()">حدّثي الصفحة</button>
+  <small>Hoody’s Kitchen</small>
+</main>
+</body>
+</html>
