@@ -6,7 +6,7 @@
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./admin.html?source=app",
-  "scope": "./",
+  "scope": "./admin.html",
   "display": "standalone",
   "background_color": "#ffb3cd",
   "theme_color": "#8f1a4e",
